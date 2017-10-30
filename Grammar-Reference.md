@@ -11,7 +11,7 @@ A rule is a list of rules and terminals, that are below it in the hierarchy of t
 
 A **parsing algorithm** is an algorithm that takes a grammar and a sequence of symbols (members of the alphabet), and searches for a structure that is allowed by the grammar, and matches the entirety of the sequence.
 
-## Syntax
+### Syntax
 
 Grammars in Lark are based on [EBNF](https://en.wikipedia.org/wiki/Extended_Backus–Naur_form) syntax, with several enhancements.
 
@@ -23,7 +23,7 @@ Lark begins the parse with the rule 'start', unless specified otherwise in the o
 
 Names of rules are always in lowercase, while names of terminals are always in uppercase. This distinction has practical effects when using a lexer (aka tokenizer or scanner).
 
-### Rules
+## Rules
 
 **Syntax:**
 ```haskell
