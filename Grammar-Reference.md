@@ -39,8 +39,83 @@ Each item is one of:
 
 * rule name
 * terminal name
+* literal (an anonymous terminal).
 * (item item ..) - Group items
 * [item item ..] - Maybe. Same as: "(item item ..)?"
 * item? - Zero or one instances of item ("maybe")
 * item* - Zero or more instances of item
 * item+ - One or more instances of item
+
+Examples:
+```haskell
+hello_world: "hello" "world"
+mul: [mul "*"] number     // Left-recursion is allowed!
+expr: expr operator expr
+    | value               // Multi-line, belongs for expr
+```
+
+## Terminals
+
+Syntax:
+
+```haskell
+NAME : literals to match
+```
+Terminals are defined just like rules, but cannot contain rules.
+
+Literals can be one of:
+
+* "string"
+* /regular expression+/
+* "case-insensitive string"i
+* /case-insensitive re/i
+
+When using a standard lexer, it is the grammar-author's responsibility to make sure the literals don't collide, or that if they do, they are matched in the desired order. Literals will be matched according to the following order:
+
+* Highest priority first (priority is specified as: TERM.number: ...)
+* Length of literal (for regexps, the longest theoretical match is used)
+* Length of literal / pattern
+* Name
+
+Examples:
+
+```haskell
+IF: "if"
+INTEGER : /[0-9]+/
+DECIMAL.2: INTEGER "." INTEGER  // Will be matched before INTEGER
+WHITESPACE: (" " | /\t/ )+
+SQL_SELECT: "select"i
+```
+
+## Directives
+
+### %ignore
+
+All occurrences of the terminal will be ignored, and won't be part of the parse.
+
+Syntax:
+```haskell
+%ignore TERMINAL
+```
+Example:
+```haskell
+%ignore " "
+COMMENT: "#" /[^\n]/*
+%ignore COMMENT
+```
+### %import
+
+Allows to import terminals from a built-in collection.
+
+Future versions will allow to import from arbitrary files.
+
+Future versions will allow to import rules and macros*.
+
+Syntax:
+```haskell
+%import module.TOKEN
+```
+Example:
+```haskell
+%import common.NUMBER
+```
