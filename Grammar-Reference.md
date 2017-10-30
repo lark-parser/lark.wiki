@@ -1,3 +1,7 @@
+:toc: macro
+:toc-title:
+:toclevels: 9
+
 ## Overview
 
 **A grammar** is a list of rules and terminals, that together define a language.
