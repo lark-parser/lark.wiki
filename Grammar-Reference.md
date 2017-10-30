@@ -1,6 +1,3 @@
-:toc: macro
-:toc-title:
-:toclevels: 9
 
 ## Overview
 
