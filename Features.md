@@ -31,13 +31,13 @@ Lark also comes with an experimental contextual lexer, which enables the LALR(1)
 # Other features
  - EBNF grammar, with extra features such as %import and %ignore
  - Builds a parse-tree (AST) automagically based on the grammar
-
  - Automatic line & column tracking in lexer
  - Automatic token collision resolution (for standard usage)
  - Standard library of terminals (strings, numbers, names, etc.)
  - Unicode fully supported
  - Extensive test suite
  - Python 2 & Python 3 compatible
+ - Pure-Python implementation
 
 ### Experimental features
   - Automatic reconstruction of input from parse-tree (see examples)
