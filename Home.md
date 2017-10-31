@@ -2,7 +2,7 @@
 
 Learn more about lark in one of the following pages:
 
-- [[Philosophy]] (TODO)
+- [[Philosophy and design choices|Philosophy]] (TODO)
 - [[Features]] - A full list of Lark's main features
 - [[Examples]] - A few small digestible examples that show how Lark can be used
 - Reference
