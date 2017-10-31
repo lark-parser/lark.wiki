@@ -21,7 +21,7 @@ Lark grammars are composed of a list of definitions and directives, each on its 
 
 Lark begins the parse with the rule 'start', unless specified otherwise in the options.
 
-Names of rules are always in lowercase, while names of terminals are always in uppercase. This distinction has practical effects for tree construction, and when using a lexer (aka tokenizer or scanner).
+Names of rules are always in lowercase, while names of terminals are always in uppercase. This distinction has practical effects for [[tree construction]], and when using a lexer (aka tokenizer or scanner).
 
 ## Rules
 
@@ -32,7 +32,7 @@ name : items to match
      | etc.
 ```
 
-An alias is a name for the specific rule alternative. It affects tree construction.
+An alias is a name for the specific rule alternative. It affects [[tree construction]].
 
 Names of rules and aliases are always in lowercase.
 
