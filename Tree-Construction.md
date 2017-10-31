@@ -1,5 +1,5 @@
 
-Lark builds a tree automatically based on the structure of the grammar. It follows the following rules:
+Lark builds a tree automatically based on the structure of the [[grammar|grammar reference]]. It follows the following rules:
 
 - Each rule is a branch (node) in the tree, and its children are its matches, in the order of matching.
 
