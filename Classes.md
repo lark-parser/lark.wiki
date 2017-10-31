@@ -73,6 +73,58 @@ Iterates over all the subtrees, never returning to the same node twice (Lark's p
 
 Trees can be hashed and compared.
 
+# Transformers & Visitors
+
+Transformers & Visitors provide a convenient interface to process parse-trees, using inheritance.
+
+Transformers transform (or: reduce) each node into a value, by run the appropriate method according to the node's data.
+
+## Visitors
+
+Visitors visit each node of the tree, and run the appropriate method on it according to the node's data.
+
+**Example**
+```python
+class IncreaseAllNumbers(Visitor):
+  def number(self, tree):
+    assert self.data == "number"
+    self.children[0] += 1
+
+IncreaseAllNumbers().visit(parse_tree)
+```
+
+There are two classes that implement the visitor interface:
+
+* Visitor - Visit every node using recursion
+
+* Visitor_NoRecurse - Visit every node without recursion (useful for big trees)
+
+## Transformers
+
+Transforms the tree into a value, by applying its methods according to the data strings of the nodes.
+
+Nodes are reduced from leaf to root. So, at any point the callbacks may assume the children have already been transformed (if applicable).
+
+Transformers can be chained into a new transformer by using multiplication.
+
+**Example:**
+```python
+from lark import Tree, Transformer
+
+class EvalExpressions(Transformer):
+    def expr(self, args):
+            return eval(args[0])
+
+t = Tree('a', [Tree('expr', ['1+2'])])
+print(EvalExpressions().transform( t ))
+```
+Prints: Tree(a, [3])
+
+There are 4 classes that implement the visitor interface:
+- Transformer - Recursively reduce the tree. Callbacks receive children as a list.
+- InlineTransformer - Recursively reduce the tree. Callbacks receive children as arguments (use *args to emulate Transformer). Not recommended for nodes with many children, such as lists of items.
+- Transformer_NoRecurse - Reduce the tree without using recursion, but still maintain the same order of leaf->root. Callbacks receive a Tree instance.
+
 # Token
 
 When using a lexer, the resulting tokens in the trees will be of the Token class, which inherits from Python's string. So, while normal string comparisons will work as expected, it has a few other useful attributes:
