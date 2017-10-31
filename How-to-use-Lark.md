@@ -1,3 +1,5 @@
+## Work process
+
 This is the recommended process for working with Lark:
 
 1. Collect or create input samples, that demonstrate key features or behaviors in the language you're trying to parse.
@@ -13,3 +15,36 @@ This is the recommended process for working with Lark:
 5. Create a transformer to evaluate the parse-tree into a structure you'll be comfortable to work with. This may include evaluate literals, merging branches, or even converting the entire tree into your own set of AST classes.
 
 Of course, some specific use-cases may deviate from this process. Feel free to suggest these cases, and I'll add them to this page.
+
+## Basic API Usage
+
+For common use, you only need to know 3 classes: Lark, Tree, Transformer  ([[Classes Reference]])
+
+Here is some mock usage of them. You can see a real example in the [[examples]]
+
+```python
+from lark import Lark, Transformer
+
+parser = Lark("""start: rules and more rules
+
+              rule1: other rules AND TOKENS
+                   | rule1 "+" rule2             -> add
+                   | some value [maybe]
+              
+              rule2: rule1 "-" (rule2 | "whatever")*
+
+              TOKEN1: "a literal"
+              TOKEN2: TOKEN1 "and literals"
+              """, start="ebnf")
+
+tree = parser.parse("some input string")
+
+class MyTransformer(Transformer):
+   def rule1(self, matches):
+      return matches[0] + matches[1]
+
+   # I don't have to implement rule2 if I don't feel like it!
+
+new_tree = MyTransformer().transform(tree)
+```
+
