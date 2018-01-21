@@ -15,4 +15,4 @@ Learn more about lark in one of the following pages:
   - [[Tree Construction Reference|Tree Construction]]
   - [[Classes Reference]]
 
-- Dig deeper: Read the [tests module](/tests/test_parser.py) for more examples.
+- Dig deeper: Read the [tests module](https://github.com/erezsh/lark/blob/master/tests/test_parser.py) for more examples.
