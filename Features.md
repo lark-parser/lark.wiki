@@ -10,7 +10,7 @@ An [Earley Parser](https://www.wikiwand.com/en/Earley_parser) is a chart parser 
 
 The Earley parser comes with a cutting edge technology I call "dynamic lexing", that combines a skipping Earley parser and regular expressions. It provides the same power of scanless parsing, with significantly better performance.
 
-Lark also supports a standard lexer and scanless parsing, for certain edge requirements.
+Lark also supports a standard lexer for speed, and scanless parsing for non-textual streams.
 
 ### Ambiguity
 
@@ -27,6 +27,12 @@ It can parse most programming languages (For example: Python and Java).
 Lark comes with an efficient implementation that easily competes with PLY.
 
 Lark also comes with an experimental contextual lexer, which enables the LALR(1) parser to handle some forms of non-deterministic grammars (a unique feature to Lark).
+
+## CYK Parser
+
+A [CYK parser](https://www.wikiwand.com/en/CYK_algorithm) can parse any context-free grammar at O(n^3*|G|). 
+
+Its too slow to be practical for simple grammars, but it offers good performance for highly ambiguous grammars.
 
 # Other features
  - EBNF grammar, with extra features such as %import and %ignore (See: [[Grammar Reference]])
