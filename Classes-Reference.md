@@ -29,8 +29,10 @@ The Lark class accepts a grammar string, and keywords options.
 * postlex - Lexer post-processing (Default: None, only works when lexer is "standard" or "contextual")
 
 * ambiguity -
-** "explicit" - Return all derivations inside an "_ambig" data node.
-** "resolve" - Let the parser choose the best derivation (greedy for tokens, non-greedy for rules. Default)
+
+     * "explicit" - Return all derivations inside an "_ambig" data node.
+
+     * "resolve" - Let the parser choose the best derivation (greedy for tokens, non-greedy for rules. Default)
 
 * debug - Display warnings (such as Shift-Reduce warnings for LALR)
 
