@@ -16,13 +16,13 @@ The Lark class accepts a grammar string, and keywords options.
 
 * lexer - Decides whether or not to use a lexer stage.
 
-** lexer="dynamic" - A dynamic lexer, capable of lexing anything (used only for Earley. Default for Earley)
+     * lexer="dynamic" - A dynamic lexer, capable of lexing anything (used only for Earley. Default for Earley)
 
-** lexer=None - No lexer. Same effect as "dynamic", but slower (Deprecated. Used only for Earley)
+     * lexer=None - No lexer. Same effect as "dynamic", but slower (Deprecated. Used only for Earley)
 
-** lexer="standard" - A standard lexer. Very fast, but the user is responsible for solving token collisions (Default for LALR)
+     * lexer="standard" - A standard lexer. Very fast, but the user is responsible for solving token collisions (Default for LALR)
 
-** lexer="contextual" - An enhancement over the standard lexer. Can solve some collisions, but not all (Used only for LALR)
+     * lexer="contextual" - An enhancement over the standard lexer. Can solve some collisions, but not all (Used only for LALR)
 
 * transformer - Applies the transformer to every parse, without building a parse tree (only allowed with parser="lalr")
 
