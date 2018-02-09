@@ -38,7 +38,7 @@ The Lark class accepts a grammar string, and keywords options.
 
 * keep_all_tokens - Don't throw away any terminals from the tree (Default=False)
 
-* propagate_positions - Propagate line/column count to tree nodes (Experminatal, default=False)
+* propagate_positions - Propagate line/column count to tree nodes (Experimental, default=False)
 
 ### lex(self, text)
 
