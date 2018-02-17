@@ -38,8 +38,26 @@ Lark will parse "(((hello world)))" as:
                 "hello"
                 "world"
 
-The brackets do not appear in the tree by design.
+The brackets do not appear in the tree by design. The words appear because they are matched by a named terminal.
 
+However, it's possible to keep all the tokens of a rule, by prefixing it with `!`:
+
+    !expr: "(" expr ")"
+        | NAME+
+    NAME: /\w+/
+    %ignore " "
+
+Will parse "((hello world))" as:
+
+    expr
+      (
+      expr
+        (
+        expr
+          hello
+          world
+        )
+      )
 
 ## Shaping the tree
 
