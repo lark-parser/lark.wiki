@@ -43,7 +43,7 @@ The brackets do not appear in the tree by design. The words appear because they 
 However, it's possible to keep all the tokens of a rule, by prefixing it with `!`:
 
     !expr: "(" expr ")"
-        | NAME+
+         | NAME+
     NAME: /\w+/
     %ignore " "
 
