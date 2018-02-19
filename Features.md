@@ -6,11 +6,19 @@ Lark implements two algorithms: Earley and LALR(1)
 
 An [Earley Parser](https://www.wikiwand.com/en/Earley_parser) is a chart parser capable of parsing any context-free grammar at O(n^3), and O(n^2) when the grammar is unambiguous. It can parse most LR grammars at O(n). Most programming languages are LR, and can be parsed at a linear time.
 
-### Algorithm
+Lark provides 3 lexer modes for Earley:
 
-The Earley parser comes with a cutting edge technology I call "dynamic lexing", that combines a skipping Earley parser and regular expressions. It provides the same power of scanless parsing, with significantly better performance.
+* Dynamic (default; see below)
 
-Lark also supports a standard lexer for speed, and scanless parsing for non-textual streams.
+* Standard (fast, but removes some ambiguity)
+
+* Scanless (no lexer) - Useful for non-textual streams
+
+### Dynamic lexing
+
+The Earley parser runs on top of a "skipping" chart parser, which allows it to run regular expressions, instead of matching character one-by-one. It provides the same power as scanless parsing, with significantly better performance for the common use-case.
+
+This is an improvement to Earley that is unique to Lark. 
 
 ### Ambiguity
 
@@ -26,7 +34,17 @@ It can parse most programming languages (For example: Python and Java).
 
 Lark comes with an efficient implementation that easily competes with PLY.
 
-Lark also comes with an experimental contextual lexer, which enables the LALR(1) parser to handle some forms of non-deterministic grammars (a unique feature to Lark).
+Lark provides 2 lexer modes for LALR(1):
+
+* Standard (default; same as PLY)
+
+* Contextual (see below)
+
+### Contextual lexing
+
+The contextual lexer communicates with the parser, and uses the parser's lookahead prediction to narrow its choice of tokens. So at each point, the lexer only matches the subgroup of terminals that are legal at that parser state, instead of all of the terminals. It’s surprisingly effective at resolving common terminal collisions, and allows to parse languages that LALR(1) was previously incapable of parsing.
+
+This is an improvement to LALR(1) that is unique to Lark. 
 
 ## CYK Parser
 
