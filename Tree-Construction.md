@@ -30,7 +30,7 @@ The resulting parse-tree (when unshaped) is a direct equivalent of a classical p
 
     %ignore " "
 
-Lark will parse "(((hello world)))" as:
+Lark will parse "((hello world))" as:
 
     expr
         expr
