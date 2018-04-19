@@ -93,8 +93,8 @@ Visitors visit each node of the tree, and run the appropriate method on it accor
 ```python
 class IncreaseAllNumbers(Visitor):
   def number(self, tree):
-    assert self.data == "number"
-    self.children[0] += 1
+    assert tree.data == "number"
+    tree.children[0] += 1
 
 IncreaseAllNumbers().visit(parse_tree)
 ```
