@@ -48,11 +48,11 @@ Each item is one of:
 * item+ - One or more instances of item
 
 **Examples:**
-```haskell
+```ruby
 hello_world: "hello" "world"
-mul: [mul "*"] number     // Left-recursion is allowed!
+mul: [mul "*"] number     //# Left-recursion is allowed!
 expr: expr operator expr
-    | value               // Multi-line, belongs for expr
+    | value               //# Multi-line, belongs for expr
 ```
 
 ## Terminals
@@ -81,10 +81,10 @@ When using a lexer (standard or contextual), it is the grammar-author's responsi
 4. Name
 
 **Examples:**
-```haskell
+```ruby
 IF: "if"
 INTEGER : /[0-9]+/
-DECIMAL.2: INTEGER "." INTEGER  // Will be matched before INTEGER
+DECIMAL.2: INTEGER "." INTEGER  //# Will be matched before INTEGER
 WHITESPACE: (" " | /\t/ )+
 SQL_SELECT: "select"i
 ```
@@ -96,11 +96,11 @@ SQL_SELECT: "select"i
 All occurrences of the terminal will be ignored, and won't be part of the parse.
 
 **Syntax:**
-```haskell
+```ruby
 %ignore TERMINAL
 ```
 **Examples:**
-```haskell
+```ruby
 %ignore " "
 COMMENT: "#" /[^\n]/*
 %ignore COMMENT
@@ -114,10 +114,10 @@ Future versions will allow to import from arbitrary files.
 Future versions will allow to import rules and macros*.
 
 **Syntax:**
-```haskell
+```ruby
 %import module.TOKEN
 ```
 **Example:**
-```haskell
+```ruby
 %import common.NUMBER
 ```
