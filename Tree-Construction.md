@@ -23,12 +23,14 @@ The resulting parse-tree (when unshaped) is a direct equivalent of a classical p
 
 **Example:**
 
+```ruby
     expr: "(" expr ")"
         | NAME+
 
     NAME: /\w+/
 
     %ignore " "
+```
 
 Lark will parse "((hello world))" as:
 
@@ -42,10 +44,12 @@ The brackets do not appear in the tree by design. The words appear because they 
 
 However, it's possible to keep all the tokens of a rule, by prefixing it with `!`:
 
+```ruby
     !expr: "(" expr ")"
          | NAME+
     NAME: /\w+/
     %ignore " "
+```
 
 Will parse "((hello world))" as:
 
@@ -65,8 +69,10 @@ Will parse "((hello world))" as:
 
 **Example:**
 
+```ruby
     start: "(" _greet ")"
     _greet: /\w+/ /\w+/
+```
 
 Lark will parse "(hello world)" as:
 
@@ -79,9 +85,11 @@ Lark will parse "(hello world)" as:
 
 **Example:**
 
+```ruby
     start: greet greet
     ?greet: "(" /\w+/ ")"
           | /\w+ /\w+/
+```
 
 Lark will parse "hello world (planet)" as:
 
@@ -97,9 +105,11 @@ Lark will parse "hello world (planet)" as:
 
 **Example:**
 
+```ruby
     start: greet greet
     greet: "hello" -> hello
          | "world"
+```
 
 Lark will parse "hello world" as:
 
