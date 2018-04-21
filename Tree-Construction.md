@@ -88,7 +88,7 @@ Lark will parse "(hello world)" as:
 ```ruby
     start: greet greet
     ?greet: "(" /\w+/ ")"
-          | /\w+ /\w+/
+          | /\w+/ /\w+/
 ```
 
 Lark will parse "hello world (planet)" as:
