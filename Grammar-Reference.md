@@ -46,13 +46,17 @@ Each item is one of:
 * item? - Zero or one instances of item ("maybe")
 * item* - Zero or more instances of item
 * item+ - One or more instances of item
+* item ~ n - Exactly *n* instances of item
+* item ~ n..m - Between *n* to *m* instances of item
 
 **Examples:**
 ```ruby
 hello_world: "hello" "world"
 mul: [mul "*"] number     //# Left-recursion is allowed!
 expr: expr operator expr
-    | value               //# Multi-line, belongs for expr
+    | value               //# Multi-line, belongs to expr
+
+four_words: word ~ 4
 ```
 
 ## Terminals
@@ -69,7 +73,8 @@ Literals can be one of:
 * "string"
 * /regular expression+/
 * "case-insensitive string"i
-* /case-insensitive re/i
+* /re with flags/imulx
+* literal range ("a".."z", "1..9", etc.)
 
 #### Terminals when using a lexer:
 
@@ -84,6 +89,7 @@ When using a lexer (standard or contextual), it is the grammar-author's responsi
 ```ruby
 IF: "if"
 INTEGER : /[0-9]+/
+INTEGER2 : ("0".."9")+          //# Same as INTEGER
 DECIMAL.2: INTEGER "." INTEGER  //# Will be matched before INTEGER
 WHITESPACE: (" " | /\t/ )+
 SQL_SELECT: "select"i
