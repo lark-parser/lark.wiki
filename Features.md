@@ -34,9 +34,9 @@ Lark comes with an efficient implementation that easily competes with PLY.
 
 Lark provides 2 lexer modes for LALR(1):
 
-* Standard (default; same as PLY)
+* Contextual (default; see below)
 
-* Contextual (see below)
+* Standard (basic, same as PLY)
 
 ### Contextual lexing
 
