@@ -53,6 +53,12 @@ Return a complete parse tree for the text (of type Tree)
 
 The main tree class
 
+## Properties
+
+* `data` - The name of the rule or alias
+* `children` - List of matched sub-rules and terminals
+* `meta` - Line & Column numbers, if using `propagate_positions`
+
 ## Methods
 
 ### \_\_init\_\_(self, data, children)
@@ -138,4 +144,6 @@ When using a lexer, the resulting tokens in the trees will be of the Token class
 * type - Name of the token (as specified in grammar).
 * pos_in_stream - the index of the token in the text
 * line - The line of the token in the text (starting with 1)
-* column - The column of the token in the text (starting with 0)
+* column - The column of the token in the text (starting with 1)
+* end_line - The line where the token ends
+* end_column - The column where the token ends
