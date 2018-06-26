@@ -95,6 +95,8 @@ Transformers transform (or: reduce) each node into a value, by run the appropria
 
 Visitors visit each node of the tree, and run the appropriate method on it according to the node's data.
 
+They work bottom-up, starting with the leaves and ending at the root of the tree.
+
 **Example**
 ```python
 class IncreaseAllNumbers(Visitor):
@@ -113,9 +115,13 @@ There are two classes that implement the visitor interface:
 
 ## Transformers
 
-Transforms the tree into a value, by applying its methods according to the data strings of the nodes.
+Transformers visit each node of the tree, and run the appropriate method on it according to the node's data.
 
-Nodes are reduced from leaf to root. So, at any point the callbacks may assume the children have already been transformed (if applicable).
+They work bottom-up, starting with the leaves and ending at the root of the tree.
+
+Transformers can be used to implement map & reduce patterns.
+
+Because nodes are reduced from leaf to root, at any point the callbacks may assume the children have already been transformed (if applicable).
 
 Transformers can be chained into a new transformer by using multiplication.
 
