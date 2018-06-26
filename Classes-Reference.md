@@ -87,9 +87,11 @@ Trees can be hashed and compared.
 
 # Transformers & Visitors
 
-Transformers & Visitors provide a convenient interface to process parse-trees, using inheritance.
+Transformers & Visitors provide a convenient interface to process the parse-trees that Lark returns.
 
-Transformers transform (or: reduce) each node into a value, by run the appropriate method according to the node's data.
+They are used by inheriting from the correct class (visitor or transformer), and implementing methods corresponding to the rule you wish to process. Each methods accepts the children as an argument. That can be modified using the `v-args` decorator, which allows to inline the arguments (akin to `*args`), or add the tree `meta` property as an argument.
+
+See: https://github.com/lark-parser/lark/blob/master/lark/visitors.py
 
 ## Visitors
 
@@ -109,9 +111,9 @@ IncreaseAllNumbers().visit(parse_tree)
 
 There are two classes that implement the visitor interface:
 
-* Visitor - Visit every node using recursion
+* Visitor - Visit every node (without recursion)
 
-* Visitor_NoRecurse - Visit every node without recursion (useful for big trees)
+* Visitor_Recursive - Visit every node using recursion. Slightly faster.
 
 ## Transformers
 
@@ -135,13 +137,15 @@ class EvalExpressions(Transformer):
 
 t = Tree('a', [Tree('expr', ['1+2'])])
 print(EvalExpressions().transform( t ))
-```
-Prints: Tree(a, [3])
 
-There are 4 classes that implement the visitor interface:
-- Transformer - Recursively reduce the tree. Callbacks receive children as a list.
-- InlineTransformer - Recursively reduce the tree. Callbacks receive children as arguments (use *args to emulate Transformer). Not recommended for nodes with many children, such as lists of items.
-- Transformer_NoRecurse - Reduce the tree without using recursion, but still maintain the same order of leaf->root. Callbacks receive a Tree instance.
+# Prints: Tree(a, [3])
+```
+
+
+Here are the classes that implement the transformer interface:
+- Transformer - Recursively transforms the tree. This is the one you probably want.
+- Transformer_InPlace - Non-recursive. Changes the tree in-place instead of returning new instances
+- Transformer_InPlaceRecursive - Recursive. Changes the tree in-place instead of returning new instances
 
 # Token
 
