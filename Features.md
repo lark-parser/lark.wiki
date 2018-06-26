@@ -14,7 +14,7 @@ Lark provides 3 lexer modes for Earley:
 
 ### Dynamic lexing
 
-The Earley parser runs on top of a "skipping" chart parser, which allows it to run regular expressions, instead of matching character one-by-one. It provides the same power as scanless parsing, with significantly better performance for the common use-case.
+The Earley parser runs on top of a "skipping" chart parser, which allows it to run regular expressions, instead of matching characters one-by-one.
 
 This is an improvement to Earley that is unique to Lark. 
 
