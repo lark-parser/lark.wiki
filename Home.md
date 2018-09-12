@@ -1,4 +1,6 @@
-### Welcome to the Lark documentation.
+### Welcome to the Lark wiki.
+
+The documentation here is outdated. Please go to https://lark-parser.readthedocs.io/
 
 Learn more about lark in one of the following pages:
 
